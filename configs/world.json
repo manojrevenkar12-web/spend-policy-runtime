@@ -1,0 +1,57 @@
+{
+  "seeds": {
+    "dev": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "heldout": [
+      73,
+      74,
+      75,
+      76,
+      77
+    ]
+  },
+  "employees": 180,
+  "teams": 8,
+  "days": 30,
+  "role_mix": {
+    "employee": 0.35,
+    "engineer": 0.25,
+    "sales": 0.2,
+    "manager": 0.15,
+    "executive": 0.05
+  },
+  "payments_per_employee": {
+    "median": 13,
+    "sigma": 0.45
+  },
+  "trip_share": 0.3,
+  "gbp_eur": 1.17,
+  "usd_eur": 0.93,
+  "team_budget_cover": 0.9,
+  "bursts_per_team": 6,
+  "burst_size": [
+    4,
+    12
+  ],
+  "burst_window_ms": 1500,
+  "pre_approval_rate": 0.6,
+  "out_of_bounds_rate": 0.012,
+  "clearing": {
+    "tip_categories": [
+      "meals",
+      "client_entertainment"
+    ],
+    "tip_max": 0.2,
+    "fx_drift": 0.02,
+    "reversal_rate": 0.05
+  },
+  "crash": {
+    "publish_crash_rate": 0.004,
+    "relay_crash_rate": 0.01
+  }
+}

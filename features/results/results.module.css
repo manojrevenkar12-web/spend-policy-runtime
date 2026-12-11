@@ -1,0 +1,25 @@
+.section { display: grid; gap: var(--sp-6); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-4); }
+.h2 { font-size: var(--t-h2); font-weight: 800; letter-spacing: -0.01em; }
+.h3 { font-size: var(--t-lead); font-weight: 600; }
+.soft { color: var(--c-inkSoft); }
+.segmented { display: inline-flex; border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-paper); padding: 2px; }
+.segmented button { border: 0; background: transparent; color: var(--c-inkSoft); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-sm); cursor: pointer; }
+.segmented button.on { background: var(--c-ink); color: var(--c-paper); }
+.scroll { overflow-x: auto; background: var(--c-paper); border: 1px solid var(--c-line); border-radius: var(--r-md); }
+.caption { text-align: left; padding: var(--sp-4) var(--sp-4) var(--sp-2); font-weight: 600; }
+.table th, .table td { text-align: left; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--c-line); white-space: nowrap; }
+.table thead th { color: var(--c-inkSoft); font-weight: 400; font-size: var(--t-small); white-space: normal; }
+.table tbody th { font-weight: 400; white-space: normal; min-width: 240px; }
+.lead { box-shadow: inset 3px 0 0 var(--c-lead); }
+.lead th { font-weight: 600 !important; }
+.bad { color: var(--c-wrong); font-weight: 600; }
+.meter { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.track { width: 100px; height: 8px; background: var(--c-canvas); border-radius: var(--r-sm); overflow: hidden; display: inline-block; }
+.fill { display: block; height: 100%; background: var(--c-wrong); }
+.claims { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+.claimHeld, .claimFailed { display: grid; grid-template-columns: 18px 1fr; gap: var(--sp-2); max-width: 92ch; }
+.claimHeld svg { color: var(--c-good); margin-top: 4px; }
+.claimFailed svg { color: var(--c-wrong); margin-top: 4px; }
+.claimFailed { font-weight: 600; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

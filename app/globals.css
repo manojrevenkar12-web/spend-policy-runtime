@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+html { background: var(--c-canvas); color: var(--c-ink); }
+body { margin: 0; font-family: "Public Sans", system-ui, sans-serif; font-size: var(--t-body); line-height: 1.5; font-variant-numeric: tabular-nums; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--c-lead); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; }

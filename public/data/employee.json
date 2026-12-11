@@ -1,0 +1,329 @@
+{
+ "name": "Mila",
+ "role": "engineer",
+ "team": "team-8",
+ "rules": [
+  {
+   "id": "C1.per_diem",
+   "clause": "C1",
+   "kind": "per_diem",
+   "category": "meals",
+   "scope": {},
+   "byCountry": {
+    "DE": 6100,
+    "GB": 5967,
+    "FR": 5600,
+    "ES": 5400,
+    "BG": 4000,
+    "US": 8100
+   }
+  },
+  {
+   "id": "C2.limit",
+   "clause": "C2",
+   "kind": "txn_limit",
+   "category": "client_entertainment",
+   "maxCents": 16200,
+   "scope": {
+    "roles": [
+     "sales",
+     "manager",
+     "executive"
+    ]
+   }
+  },
+  {
+   "id": "C2.block",
+   "clause": "C2",
+   "kind": "block_category",
+   "categories": [
+    "client_entertainment"
+   ],
+   "scope": {
+    "exceptRoles": [
+     "sales",
+     "manager",
+     "executive"
+    ]
+   }
+  },
+  {
+   "id": "C3.limit",
+   "clause": "C3",
+   "kind": "txn_limit",
+   "category": "hotel",
+   "maxCents": 15100,
+   "scope": {
+    "exceptRoles": [
+     "executive"
+    ]
+   }
+  },
+  {
+   "id": "C4.approval",
+   "clause": "C4",
+   "kind": "needs_approval",
+   "category": "air",
+   "aboveCents": 37700,
+   "scope": {}
+  },
+  {
+   "id": "C5.approval",
+   "clause": "C5",
+   "kind": "needs_approval",
+   "category": "software",
+   "aboveCents": 3200,
+   "scope": {
+    "exceptRoles": [
+     "engineer"
+    ]
+   }
+  },
+  {
+   "id": "C6.block",
+   "clause": "C6",
+   "kind": "block_category",
+   "categories": [
+    "gambling",
+    "cash_withdrawal",
+    "alcohol_retail"
+   ],
+   "scope": {}
+  },
+  {
+   "id": "C7.receipt",
+   "clause": "C7",
+   "kind": "receipt_required",
+   "aboveCents": 3500,
+   "scope": {}
+  },
+  {
+   "id": "C8.weekdays",
+   "clause": "C8",
+   "kind": "weekdays_only",
+   "category": "fuel",
+   "scope": {}
+  },
+  {
+   "id": "C9.limit",
+   "clause": "C9",
+   "kind": "txn_limit",
+   "category": "ground_transport",
+   "maxCents": 9700,
+   "scope": {}
+  },
+  {
+   "id": "C10.limit",
+   "clause": "C10",
+   "kind": "txn_limit",
+   "category": "office_supplies",
+   "maxCents": 11800,
+   "scope": {}
+  },
+  {
+   "id": "C11.approval",
+   "clause": "C11",
+   "kind": "needs_approval",
+   "category": "training",
+   "aboveCents": 49500,
+   "scope": {
+    "exceptRoles": [
+     "manager",
+     "executive"
+    ]
+   }
+  }
+ ],
+ "payments": [
+  {
+   "id": "this-11-e54-19",
+   "at": 3846031,
+   "category": "hotel",
+   "country": "DE",
+   "amountCents": 16308,
+   "outcome": "decline",
+   "receipt": true,
+   "reasons": [
+    {
+     "ruleId": "C3.limit",
+     "clause": "C3",
+     "text": "€163.08 is over the €151.00 limit for hotel",
+     "clauseText": "Hotels up to €151 a night. Executives are exempt."
+    }
+   ]
+  },
+  {
+   "id": "this-11-e6-0",
+   "at": 147258710,
+   "category": "software",
+   "country": "DE",
+   "amountCents": 1112,
+   "outcome": "approve",
+   "receipt": false,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-15",
+   "at": 224071062,
+   "category": "software",
+   "country": "DE",
+   "amountCents": 2195,
+   "outcome": "approve",
+   "receipt": false,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-11",
+   "at": 293897824,
+   "category": "hotel",
+   "country": "DE",
+   "amountCents": 5856,
+   "outcome": "approve",
+   "receipt": true,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-8",
+   "at": 395689891,
+   "category": "alcohol_retail",
+   "country": "DE",
+   "amountCents": 6230,
+   "outcome": "decline",
+   "receipt": true,
+   "reasons": [
+    {
+     "ruleId": "C6.block",
+     "clause": "C6",
+     "text": "alcohol retail is not allowed on company cards",
+     "clauseText": "Gambling, cash withdrawals and alcohol bought in shops are never allowed on company cards."
+    }
+   ]
+  },
+  {
+   "id": "this-11-e6-19",
+   "at": 420462114,
+   "category": "software",
+   "country": "DE",
+   "amountCents": 9081,
+   "outcome": "approve",
+   "receipt": true,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-7",
+   "at": 620397392,
+   "category": "software",
+   "country": "DE",
+   "amountCents": 3910,
+   "outcome": "approve",
+   "receipt": true,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-6",
+   "at": 660713062,
+   "category": "training",
+   "country": "DE",
+   "amountCents": 20438,
+   "outcome": "approve",
+   "receipt": true,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-1",
+   "at": 735388065,
+   "category": "ground_transport",
+   "country": "DE",
+   "amountCents": 1295,
+   "outcome": "approve",
+   "receipt": false,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-5",
+   "at": 967340241,
+   "category": "office_supplies",
+   "country": "DE",
+   "amountCents": 1844,
+   "outcome": "approve",
+   "receipt": false,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-14",
+   "at": 995000784,
+   "category": "hotel",
+   "country": "DE",
+   "amountCents": 8478,
+   "outcome": "approve",
+   "receipt": true,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-3",
+   "at": 1095828912,
+   "category": "meals",
+   "country": "DE",
+   "amountCents": 2960,
+   "outcome": "approve",
+   "receipt": false,
+   "reasons": []
+  },
+  {
+   "id": "this-11-e6-9",
+   "at": 1155950253,
+   "category": "meals",
+   "country": "DE",
+   "amountCents": 3729,
+   "outcome": "approve",
+   "receipt": true,
+   "reasons": []
+  }
+ ],
+ "clauses": [
+  {
+   "id": "C1",
+   "text": "Meals while travelling are covered up to €61 a day in Germany, £51 in the UK, €56 in France, €54 in Spain, €40 in Bulgaria and €81 in the US."
+  },
+  {
+   "id": "C2",
+   "text": "Only people in Sales, managers and executives may pay for client entertainment, with a limit of €162 per bill."
+  },
+  {
+   "id": "C3",
+   "text": "Hotels up to €151 a night. Executives are exempt."
+  },
+  {
+   "id": "C4",
+   "text": "Book flights above €377 only with an approved travel request."
+  },
+  {
+   "id": "C5",
+   "text": "Software subscriptions over €32 need approval from IT, except for engineers."
+  },
+  {
+   "id": "C6",
+   "text": "Gambling, cash withdrawals and alcohol bought in shops are never allowed on company cards."
+  },
+  {
+   "id": "C7",
+   "text": "Keep a receipt for anything over €35."
+  },
+  {
+   "id": "C8",
+   "text": "Fuel is for business trips on weekdays only."
+  },
+  {
+   "id": "C9",
+   "text": "Taxis and other ground transport up to €97 a ride."
+  },
+  {
+   "id": "C10",
+   "text": "Office supplies up to €118 per purchase."
+  },
+  {
+   "id": "C11",
+   "text": "Managers and executives book their own training. Everyone else needs manager approval above €495."
+  }
+ ]
+}

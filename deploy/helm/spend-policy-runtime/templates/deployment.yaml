@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels: { app: {{ .Release.Name }} }
+spec:
+  replicas: {{ .Values.replicas }}
+  selector: { matchLabels: { app: {{ .Release.Name }} } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: {{ .Release.Name }} } }
+    spec:
+      serviceAccountName: {{ .Values.serviceAccount }}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: authoriser
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports: [{ containerPort: 8080, name: http }]
+          env:
+            - { name: DATABASE_URL, value: "postgres://{{ .Values.cloudSql.user }}@127.0.0.1:5432/{{ .Values.cloudSql.database }}" }
+            - { name: KAFKA_BROKERS, value: "{{ .Values.kafka.brokers }}" }
+            - { name: PG_POOL, value: "{{ .Values.pgPool }}" }
+            - { name: RELAY_MS, value: "{{ .Values.relayMs }}" }
+          readinessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 10, failureThreshold: 3 }
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true }
+        - name: cloud-sql-proxy
+          image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.1
+          args: ["--auto-iam-authn", "--structured-logs", "--port=5432", "{{ .Values.cloudSql.instance }}"]
+          securityContext: { runAsNonRoot: true }
+          resources: { requests: { cpu: 50m, memory: 64Mi } }

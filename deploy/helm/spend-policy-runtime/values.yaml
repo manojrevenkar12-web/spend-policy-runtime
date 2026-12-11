@@ -1,0 +1,17 @@
+image:
+  repository: europe-west3-docker.pkg.dev/PROJECT/spend/spend-policy-runtime
+  tag: "0.1.0"
+replicas: 3
+autoscaling: { minReplicas: 3, maxReplicas: 20, targetCPU: 60 }
+resources:
+  requests: { cpu: 250m, memory: 256Mi }
+  limits: { memory: 512Mi }
+kafka:
+  brokers: "kafka-0.kafka:9092,kafka-1.kafka:9092,kafka-2.kafka:9092"
+cloudSql:
+  instance: "PROJECT:europe-west3:spend"   # the Cloud SQL Auth Proxy sidecar connects with Workload Identity
+  database: spend
+  user: authoriser
+serviceAccount: spend-policy-runtime        # bound to a Google service account with roles/cloudsql.client
+pgPool: 20
+relayMs: 200

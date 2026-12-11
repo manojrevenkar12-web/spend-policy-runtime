@@ -1,0 +1,18 @@
+{
+ "dev": {
+  "seconds": 2.3,
+  "payments": 14866
+ },
+ "authoriser": {
+  "memory": {
+   "n": 5000,
+   "p50_ms": 0.004,
+   "p99_ms": 0.014
+  },
+  "postgres_pglite": {
+   "n": 1000,
+   "p50_ms": 1.703,
+   "p99_ms": 6.264
+  }
+ }
+}

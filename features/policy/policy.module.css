@@ -1,0 +1,29 @@
+.section { display: grid; gap: var(--sp-4); }
+.head { display: grid; gap: var(--sp-4); }
+.h2 { font-size: var(--t-h2); font-weight: 800; letter-spacing: -0.01em; }
+.gates { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: 0; }
+.gates div { display: grid; }
+.gates dt { font-size: var(--t-small); color: var(--c-inkSoft); }
+.gates dd { margin: 0; font-weight: 600; }
+.bad { color: var(--c-wrong); }
+.cols, .row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 150px; gap: var(--sp-5); }
+.cols { font-size: var(--t-small); color: var(--c-inkSoft); padding: 0 var(--sp-5); }
+.list { list-style: none; margin: 0; padding: 0; background: var(--c-paper); border: 1px solid var(--c-line); border-radius: var(--r-md); }
+.row { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--c-line); }
+.row:first-child { border-top: 0; }
+.row[data-status="missed"] { box-shadow: inset 3px 0 0 var(--c-wrong); }
+.clause { display: grid; grid-template-columns: 32px 1fr; gap: var(--sp-2); }
+.clauseId { color: var(--c-inkSoft); font-weight: 600; }
+.rules { display: grid; gap: var(--sp-2); align-content: start; }
+.rules ul { margin: 0; padding-left: var(--sp-4); }
+.rules li { margin-bottom: 2px; }
+.stamp { display: inline-flex; align-items: center; gap: var(--sp-1); width: fit-content; font-size: var(--t-small); font-weight: 600; padding: 2px var(--sp-2); border-radius: var(--r-sm); }
+.stamp[data-status="clean"] { color: var(--c-good); background: var(--c-goodSoft); }
+.stamp[data-status="tests"] { color: var(--c-model); background: var(--c-modelSoft); }
+.stamp[data-status="crosscheck"] { color: var(--c-person); background: var(--c-personSoft); }
+.stamp[data-status="missed"] { color: var(--c-wrong); background: var(--c-wrongSoft); }
+.blast { display: flex; align-items: center; gap: var(--sp-2); align-self: start; font-size: var(--t-small); }
+.track { width: 80px; height: 8px; background: var(--c-canvas); border-radius: var(--r-sm); overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--c-lead); }
+.note { color: var(--c-inkSoft); font-size: var(--t-small); max-width: var(--t-measure); }
+@media (max-width: 860px) { .cols { display: none; } .row { grid-template-columns: 1fr; gap: var(--sp-2); } }

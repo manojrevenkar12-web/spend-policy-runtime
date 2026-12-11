@@ -1,0 +1,5 @@
+.page { max-width: 1200px; margin: 0 auto; padding: var(--sp-7) var(--sp-5); display: grid; gap: var(--sp-7); }
+.intro { display: grid; gap: var(--sp-4); max-width: var(--t-measure); }
+.title { font-size: var(--t-h1); line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; }
+.lead { font-size: var(--t-lead); color: var(--c-inkSoft); }
+@media (max-width: 640px) { .page { padding: var(--sp-6) var(--sp-4); } .title { font-size: 34px; } }

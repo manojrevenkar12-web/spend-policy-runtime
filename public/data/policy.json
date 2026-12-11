@@ -1,0 +1,260 @@
+{
+ "company": "Company 11",
+ "version": "11.1",
+ "clauses": [
+  {
+   "id": "C1",
+   "text": "Meals while travelling are covered up to €61 a day in Germany, £51 in the UK, €56 in France, €54 in Spain, €40 in Bulgaria and €81 in the US.",
+   "drafted": [
+    "currency_ignored"
+   ],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C1.per_diem",
+     "clause": "C1",
+     "kind": "per_diem",
+     "category": "meals",
+     "scope": {},
+     "byCountry": {
+      "DE": 6100,
+      "GB": 5967,
+      "FR": 5600,
+      "ES": 5400,
+      "BG": 4000,
+      "US": 8100
+     }
+    }
+   ],
+   "blast": 0.0042
+  },
+  {
+   "id": "C2",
+   "text": "Only people in Sales, managers and executives may pay for client entertainment, with a limit of €162 per bill.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C2.limit",
+     "clause": "C2",
+     "kind": "txn_limit",
+     "category": "client_entertainment",
+     "maxCents": 16200,
+     "scope": {
+      "roles": [
+       "sales",
+       "manager",
+       "executive"
+      ]
+     }
+    },
+    {
+     "id": "C2.block",
+     "clause": "C2",
+     "kind": "block_category",
+     "categories": [
+      "client_entertainment"
+     ],
+     "scope": {
+      "exceptRoles": [
+       "sales",
+       "manager",
+       "executive"
+      ]
+     }
+    }
+   ],
+   "blast": 0.2724
+  },
+  {
+   "id": "C3",
+   "text": "Hotels up to €151 a night. Executives are exempt.",
+   "drafted": [
+    "exception_missed"
+   ],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C3.limit",
+     "clause": "C3",
+     "kind": "txn_limit",
+     "category": "hotel",
+     "maxCents": 15100,
+     "scope": {
+      "exceptRoles": [
+       "executive"
+      ]
+     }
+    }
+   ],
+   "blast": 0.0084
+  },
+  {
+   "id": "C4",
+   "text": "Book flights above €377 only with an approved travel request.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C4.approval",
+     "clause": "C4",
+     "kind": "needs_approval",
+     "category": "air",
+     "aboveCents": 37700,
+     "scope": {}
+    }
+   ],
+   "blast": 0.1202
+  },
+  {
+   "id": "C5",
+   "text": "Software subscriptions over €32 need approval from IT, except for engineers.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C5.approval",
+     "clause": "C5",
+     "kind": "needs_approval",
+     "category": "software",
+     "aboveCents": 3200,
+     "scope": {
+      "exceptRoles": [
+       "engineer"
+      ]
+     }
+    }
+   ],
+   "blast": 0.0468
+  },
+  {
+   "id": "C6",
+   "text": "Gambling, cash withdrawals and alcohol bought in shops are never allowed on company cards.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C6.block",
+     "clause": "C6",
+     "kind": "block_category",
+     "categories": [
+      "gambling",
+      "cash_withdrawal",
+      "alcohol_retail"
+     ],
+     "scope": {}
+    }
+   ],
+   "blast": 0.3667
+  },
+  {
+   "id": "C7",
+   "text": "Keep a receipt for anything over €35.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C7.receipt",
+     "clause": "C7",
+     "kind": "receipt_required",
+     "aboveCents": 3500,
+     "scope": {}
+    }
+   ],
+   "blast": 0
+  },
+  {
+   "id": "C8",
+   "text": "Fuel is for business trips on weekdays only.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C8.weekdays",
+     "clause": "C8",
+     "kind": "weekdays_only",
+     "category": "fuel",
+     "scope": {}
+    }
+   ],
+   "blast": 0.2925
+  },
+  {
+   "id": "C9",
+   "text": "Taxis and other ground transport up to €97 a ride.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C9.limit",
+     "clause": "C9",
+     "kind": "txn_limit",
+     "category": "ground_transport",
+     "maxCents": 9700,
+     "scope": {}
+    }
+   ],
+   "blast": 0
+  },
+  {
+   "id": "C10",
+   "text": "Office supplies up to €118 per purchase.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C10.limit",
+     "clause": "C10",
+     "kind": "txn_limit",
+     "category": "office_supplies",
+     "maxCents": 11800,
+     "scope": {}
+    }
+   ],
+   "blast": 0
+  },
+  {
+   "id": "C11",
+   "text": "Managers and executives book their own training. Everyone else needs manager approval above €495.",
+   "drafted": [],
+   "afterTests": [],
+   "afterCrossCheck": [],
+   "rules": [
+    {
+     "id": "C11.approval",
+     "clause": "C11",
+     "kind": "needs_approval",
+     "category": "training",
+     "aboveCents": 49500,
+     "scope": {
+      "exceptRoles": [
+       "manager",
+       "executive"
+      ]
+     }
+    }
+   ],
+   "blast": 0.0177
+  }
+ ],
+ "gates": {
+  "drafted": 2,
+  "testsWritten": 28,
+  "testsFailedFirst": 2,
+  "fixedByModel": 1,
+  "fixedByPerson": 1,
+  "probes": 980,
+  "disagreements": 46,
+  "residual": 0
+ }
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+results
+docs
+public
+mobile
+app
+features
+shared
+web-tests

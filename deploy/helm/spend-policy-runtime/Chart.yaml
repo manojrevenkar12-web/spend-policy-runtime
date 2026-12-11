@@ -1,0 +1,6 @@
+apiVersion: v2
+name: spend-policy-runtime
+description: Card authorisation service enforcing compiled spend policies (GKE, Cloud SQL, Kafka)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
