@@ -405,5 +405,412 @@
     ]
    }
   ]
+ },
+ "heldout": {
+  "split": "heldout",
+  "seeds": [
+   73,
+   74,
+   75,
+   76,
+   77
+  ],
+  "payments": 14968,
+  "clauses": 60,
+  "designs": {
+   "static_limits": {
+    "label": "Static limits set by hand (status quo)",
+    "out_of_policy_approved": 805,
+    "out_of_policy_eur": 92219.15,
+    "out_of_policy_eur_per_company_month": 18443.83,
+    "timeout_rate": 0,
+    "false_declines": 10,
+    "false_decline_rate": 0.0007,
+    "budget_declines": 671,
+    "budget_overrun_eur": 0,
+    "lost_events": 0,
+    "double_applied": 0,
+    "timeouts": 0,
+    "p99_ms": 17.08,
+    "llm_eur_per_month": 0,
+    "person_touches_per_policy": 12,
+    "decision_accuracy": 0.9456
+   },
+   "llm_decides": {
+    "label": "LLM decides every payment",
+    "out_of_policy_approved": 297,
+    "out_of_policy_eur": 33503.14,
+    "out_of_policy_eur_per_company_month": 6700.63,
+    "timeout_rate": 0.1807,
+    "false_declines": 828,
+    "false_decline_rate": 0.0553,
+    "budget_declines": 109,
+    "budget_overrun_eur": 0,
+    "lost_events": 0,
+    "double_applied": 0,
+    "timeouts": 2705,
+    "p99_ms": 3458.13,
+    "llm_eur_per_month": 11.98,
+    "person_touches_per_policy": 0,
+    "decision_accuracy": 0.9248
+   },
+   "compiled_unchecked": {
+    "label": "LLM-drafted rules, no checks",
+    "out_of_policy_approved": 178,
+    "out_of_policy_eur": 17172.83,
+    "out_of_policy_eur_per_company_month": 3434.57,
+    "timeout_rate": 0,
+    "false_declines": 497,
+    "false_decline_rate": 0.0332,
+    "budget_declines": 175,
+    "budget_overrun_eur": 0,
+    "lost_events": 0,
+    "double_applied": 0,
+    "timeouts": 0,
+    "p99_ms": 17.08,
+    "llm_eur_per_month": 0.4,
+    "person_touches_per_policy": 0,
+    "decision_accuracy": 0.9549
+   },
+   "compiled_tests_only": {
+    "label": "Drafted rules + finance tests",
+    "out_of_policy_approved": 0,
+    "out_of_policy_eur": 0,
+    "out_of_policy_eur_per_company_month": 0,
+    "timeout_rate": 0,
+    "false_declines": 10,
+    "false_decline_rate": 0.0007,
+    "budget_declines": 217,
+    "budget_overrun_eur": 0,
+    "lost_events": 0,
+    "double_applied": 0,
+    "timeouts": 0,
+    "p99_ms": 17.08,
+    "llm_eur_per_month": 0.8,
+    "person_touches_per_policy": 0,
+    "decision_accuracy": 0.9993
+   },
+   "runtime": {
+    "label": "Policy runtime: tests, repair, cross-check",
+    "out_of_policy_approved": 0,
+    "out_of_policy_eur": 0,
+    "out_of_policy_eur_per_company_month": 0,
+    "timeout_rate": 0,
+    "false_declines": 0,
+    "false_decline_rate": 0,
+    "budget_declines": 239,
+    "budget_overrun_eur": 0,
+    "lost_events": 0,
+    "double_applied": 0,
+    "timeouts": 0,
+    "p99_ms": 17.08,
+    "llm_eur_per_month": 0.8,
+    "person_touches_per_policy": 25.2,
+    "decision_accuracy": 1
+   },
+   "runtime_check_then_act": {
+    "label": "Runtime, budget checked in the app",
+    "out_of_policy_approved": 0,
+    "out_of_policy_eur": 0,
+    "out_of_policy_eur_per_company_month": 0,
+    "timeout_rate": 0,
+    "false_declines": 0,
+    "false_decline_rate": 0,
+    "budget_declines": 236,
+    "budget_overrun_eur": 224.76,
+    "lost_events": 0,
+    "double_applied": 0,
+    "timeouts": 0,
+    "p99_ms": 17.08,
+    "llm_eur_per_month": 0.8,
+    "person_touches_per_policy": 25.2,
+    "decision_accuracy": 1
+   },
+   "runtime_no_outbox": {
+    "label": "Runtime, events sent without the outbox",
+    "out_of_policy_approved": 0,
+    "out_of_policy_eur": 0,
+    "out_of_policy_eur_per_company_month": 0,
+    "timeout_rate": 0,
+    "false_declines": 0,
+    "false_decline_rate": 0,
+    "budget_declines": 239,
+    "budget_overrun_eur": 0,
+    "lost_events": 65,
+    "double_applied": 145,
+    "timeouts": 0,
+    "p99_ms": 17.08,
+    "llm_eur_per_month": 0.8,
+    "person_touches_per_policy": 25.2,
+    "decision_accuracy": 1
+   }
+  },
+  "blast_radius": {
+   "payments_changed": 793,
+   "eur_changed": 96925.86
+  },
+  "compile": {
+   "compiled_unchecked": {
+    "residual_errors": 16,
+    "drafted_errors": 16,
+    "tests_written": 140,
+    "tests_failed_first": 9,
+    "fixed_by_model": 0,
+    "fixed_by_person": 0,
+    "probes": 0,
+    "disagreements": 0,
+    "caught_by_cross_check": 0,
+    "person_labels": 0,
+    "residual_by_kind": {
+     "amount_misread": 5,
+     "currency_ignored": 4,
+     "scope_dropped": 5,
+     "exception_missed": 2,
+     "hallucinated_rule": 0
+    }
+   },
+   "compiled_tests_only": {
+    "residual_errors": 7,
+    "drafted_errors": 16,
+    "tests_written": 140,
+    "tests_failed_first": 9,
+    "fixed_by_model": 9,
+    "fixed_by_person": 0,
+    "probes": 0,
+    "disagreements": 0,
+    "caught_by_cross_check": 0,
+    "person_labels": 0,
+    "residual_by_kind": {
+     "amount_misread": 1,
+     "currency_ignored": 2,
+     "scope_dropped": 2,
+     "exception_missed": 2,
+     "hallucinated_rule": 0
+    }
+   },
+   "runtime": {
+    "residual_errors": 1,
+    "drafted_errors": 16,
+    "tests_written": 140,
+    "tests_failed_first": 9,
+    "fixed_by_model": 9,
+    "fixed_by_person": 6,
+    "probes": 5005,
+    "disagreements": 120,
+    "caught_by_cross_check": 6,
+    "person_labels": 120,
+    "residual_by_kind": {
+     "amount_misread": 1,
+     "currency_ignored": 0,
+     "scope_dropped": 0,
+     "exception_missed": 0,
+     "hallucinated_rule": 0
+    }
+   }
+  },
+  "paired": {
+   "runtime_vs_static": {
+    "diff": 0.0544,
+    "ci": [
+     0.0508,
+     0.0581
+    ]
+   },
+   "runtime_vs_llm": {
+    "diff": 0.0752,
+    "ci": [
+     0.0712,
+     0.0795
+    ]
+   },
+   "runtime_vs_unchecked": {
+    "diff": 0.0451,
+    "ci": [
+     0.0418,
+     0.0484
+    ]
+   }
+  },
+  "claims": [
+   {
+    "name": "static_limits_leak",
+    "text": "Hand-set limits let at least €10,000 of out-of-policy spend through per company per month.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 18443.83,
+      "op": ">=",
+      "rhs": 10000,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "runtime_closes_the_leak",
+    "text": "The policy runtime lets through at most 15% of the out-of-policy spend that static limits let through.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 0,
+      "op": "<=",
+      "rhs": 13832.8725,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "llm_per_payment_is_too_slow_and_wrong",
+    "text": "An LLM deciding each payment misses the 1.5 s window on at least 10% of payments and wrongly declines at least 2%.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 0.1807,
+      "op": ">=",
+      "rhs": 0.1,
+      "ok": true
+     },
+     {
+      "lhs": 0.0553,
+      "op": ">=",
+      "rhs": 0.02,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "finance_tests_catch_most_drafting_mistakes",
+    "text": "The finance team's examples plus repair leave at most half of the drafting mistakes in place.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 7,
+      "op": "<=",
+      "rhs": 8,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "cross_check_catches_what_tests_miss",
+    "text": "A second independent draft leaves fewer mistakes than tests alone, at no more than 60 labelled payments per policy.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 1,
+      "op": "<",
+      "rhs": 7,
+      "ok": true
+     },
+     {
+      "lhs": 120,
+      "op": "<=",
+      "rhs": 300,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "runtime_rarely_declines_wrongly",
+    "text": "The runtime wrongly declines at most 0.2% of payments.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 0,
+      "op": "<=",
+      "rhs": 0.002,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "runtime_beats_static_payment_by_payment",
+    "text": "Payment by payment, the runtime decides correctly at least 3 points more often than static limits (lower 95% bound).",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 0.0508,
+      "op": ">",
+      "rhs": 0.03,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "checks_beat_unchecked_drafts",
+    "text": "Payment by payment, the gated runtime beats the unchecked drafted rules (lower 95% bound above 0.5 points).",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 0.0418,
+      "op": ">",
+      "rhs": 0.005,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "atomic_reservation_never_overspends",
+    "text": "The conditional UPDATE approves nothing beyond a budget; checking in the application approves at least €1,000 beyond.",
+    "held": false,
+    "parts": [
+     {
+      "lhs": 0,
+      "op": "==",
+      "rhs": 0,
+      "ok": true
+     },
+     {
+      "lhs": 224.76,
+      "op": ">=",
+      "rhs": 1000,
+      "ok": false
+     }
+    ]
+   },
+   {
+    "name": "outbox_loses_and_doubles_nothing",
+    "text": "With the outbox no decision event is lost or applied twice; without it at least 10 are lost and 50 applied twice.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 0,
+      "op": "==",
+      "rhs": 0,
+      "ok": true
+     },
+     {
+      "lhs": 0,
+      "op": "==",
+      "rhs": 0,
+      "ok": true
+     },
+     {
+      "lhs": 65,
+      "op": ">=",
+      "rhs": 10,
+      "ok": true
+     },
+     {
+      "lhs": 145,
+      "op": ">=",
+      "rhs": 50,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "name": "leaks_eat_budgets",
+    "text": "Because leaked spend uses up budgets, the runtime declines at most 70% as many payments for budget as static limits do.",
+    "held": true,
+    "parts": [
+     {
+      "lhs": 239,
+      "op": "<=",
+      "rhs": 469.7,
+      "ok": true
+     }
+    ]
+   }
+  ]
  }
 }

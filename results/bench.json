@@ -6,13 +6,17 @@
  "authoriser": {
   "memory": {
    "n": 5000,
-   "p50_ms": 0.004,
-   "p99_ms": 0.014
+   "p50_ms": 0.003,
+   "p99_ms": 0.009
   },
   "postgres_pglite": {
    "n": 1000,
-   "p50_ms": 1.703,
-   "p99_ms": 6.264
+   "p50_ms": 1.134,
+   "p99_ms": 4.82
   }
+ },
+ "heldout": {
+  "seconds": 2.6,
+  "payments": 14968
  }
 }

@@ -2,18 +2,18 @@
 <rect width='100%' height='100%' fill='#ffffff'/>
 <text x='16' y='28' font-size='16' font-weight='700' fill='#16202a'>Payments decided the way the written policy says</text>
 <text x='320' y='61' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>Static limits set by hand (status quo)</text>
-<path d='M330,46 h300.1526870919136 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-300.1526870919136 z' fill='#b7c4c0'/>
-<text x='642.1526870919135' y='61' font-size='13' fill='#16202a'>94.6%</text>
+<path d='M330,46 h298.592 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-298.592 z' fill='#b7c4c0'/>
+<text x='640.592' y='61' font-size='13' fill='#16202a'>94.6%</text>
 <text x='320' y='93' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>LLM decides every payment</text>
-<path d='M330,78 h292.43797086891004 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-292.43797086891004 z' fill='#b7c4c0'/>
-<text x='634.43797086891' y='93' font-size='13' fill='#16202a'>92.2%</text>
+<path d='M330,78 h291.936 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-291.936 z' fill='#b7c4c0'/>
+<text x='633.9359999999999' y='93' font-size='13' fill='#16202a'>92.5%</text>
 <text x='320' y='125' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>LLM-drafted rules, no checks</text>
-<path d='M330,110 h311.3390256152687 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-311.3390256152687 z' fill='#b7c4c0'/>
-<text x='653.3390256152687' y='125' font-size='13' fill='#16202a'>98.1%</text>
+<path d='M330,110 h301.568 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-301.568 z' fill='#b7c4c0'/>
+<text x='643.568' y='125' font-size='13' fill='#16202a'>95.5%</text>
 <text x='320' y='157' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>Drafted rules + finance tests</text>
-<path d='M330,142 h315.839276745354 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-315.839276745354 z' fill='#b7c4c0'/>
-<text x='657.839276745354' y='157' font-size='13' fill='#16202a'>99.5%</text>
+<path d='M330,142 h315.776 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-315.776 z' fill='#b7c4c0'/>
+<text x='657.7760000000001' y='157' font-size='13' fill='#16202a'>99.9%</text>
 <text x='320' y='189' font-size='13' text-anchor='end' fill='#16202a' font-weight='700'>Policy runtime: tests, repair, cross-check</text>
 <path d='M330,174 h316 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-316 z' fill='#0f5c4d'/>
-<text x='658' y='189' font-size='13' fill='#16202a'>99.6%</text>
+<text x='658' y='189' font-size='13' fill='#16202a'>100.0%</text>
 </svg>

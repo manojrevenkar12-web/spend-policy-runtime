@@ -1,19 +1,19 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='760' height='216' viewBox='0 0 760 216' font-family='Inter, Helvetica, Arial, sans-serif'>
 <rect width='100%' height='100%' fill='#ffffff'/>
-<text x='16' y='28' font-size='16' font-weight='700' fill='#16202a'>Out-of-policy spend approved, per company per month (development seeds)</text>
+<text x='16' y='28' font-size='16' font-weight='700' fill='#16202a'>Out-of-policy spend approved, per company per month (held-out seeds)</text>
 <text x='320' y='61' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>Static limits set by hand (status quo)</text>
 <path d='M330,46 h316 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-316 z' fill='#b7c4c0'/>
-<text x='658' y='61' font-size='13' fill='#16202a'>€22,699</text>
+<text x='658' y='61' font-size='13' fill='#16202a'>€18,444</text>
 <text x='320' y='93' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>LLM decides every payment</text>
-<path d='M330,78 h116.04539351027874 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-116.04539351027874 z' fill='#b7c4c0'/>
-<text x='458.04539351027876' y='93' font-size='13' fill='#16202a'>€8,515</text>
+<path d='M330,78 h112.25576683367825 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-112.25576683367825 z' fill='#b7c4c0'/>
+<text x='454.25576683367825' y='93' font-size='13' fill='#16202a'>€6,701</text>
 <text x='320' y='125' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>LLM-drafted rules, no checks</text>
-<path d='M330,110 h37.767950349085964 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-37.767950349085964 z' fill='#b7c4c0'/>
-<text x='379.76795034908594' y='125' font-size='13' fill='#16202a'>€2,963</text>
+<path d='M330,110 h55.589705608867575 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-55.589705608867575 z' fill='#b7c4c0'/>
+<text x='397.5897056088676' y='125' font-size='13' fill='#16202a'>€3,435</text>
 <text x='320' y='157' font-size='13' text-anchor='end' fill='#5a6470' font-weight='400'>Drafted rules + finance tests</text>
-<path d='M330,142 h14.414399047018232 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-14.414399047018232 z' fill='#b7c4c0'/>
-<text x='356.4143990470182' y='157' font-size='13' fill='#16202a'>€1,306</text>
+<path d='M330,142 h0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-0 z' fill='#b7c4c0'/>
+<text x='340' y='157' font-size='13' fill='#16202a'>€0</text>
 <text x='320' y='189' font-size='13' text-anchor='end' fill='#16202a' font-weight='700'>Policy runtime: tests, repair, cross-check</text>
-<path d='M330,174 h14.414399047018232 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-14.414399047018232 z' fill='#0f5c4d'/>
-<text x='356.4143990470182' y='189' font-size='13' fill='#16202a'>€1,306</text>
+<path d='M330,174 h0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-0 z' fill='#0f5c4d'/>
+<text x='340' y='189' font-size='13' fill='#16202a'>€0</text>
 </svg>

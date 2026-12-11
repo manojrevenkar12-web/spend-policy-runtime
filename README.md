@@ -19,8 +19,8 @@ Payhawk's stack: Node.js and TypeScript, PostgreSQL, Kafka, React, React Native,
    (transactional outbox). Clearing and reversals come back over Kafka and settle the reservation exactly once.
 4. **Explain every decline** in the policy's own words: in the finance console and in the employee's app, before they pay.
 
-Everything below is generated from `results/*.json` by `npm run study -- readme`. Numbers are from the **development companies**
-(seeds 11, 12, 13, 14, 15: 5 simulated companies, 14,866 card payments, 56 policy clauses). The claims were written and
+Everything below is generated from `results/*.json` by `npm run study -- readme`. Numbers are from the **held-out companies**
+(seeds 73, 74, 75, 76, 77: 5 simulated companies, 14,968 card payments, 60 policy clauses). The claims were written and
 locked before the held-out companies were run, once.
 
 ## Results
@@ -29,67 +29,67 @@ locked before the held-out companies were run, once.
 
 | Design | Decided as the policy says | Out-of-policy spend approved per company-month | Wrongly declined | Budget declines | Approved beyond a budget | Events lost / applied twice | p99 decision | LLM € per company-month | Person touches per policy |
 |---|---|---|---|---|---|---|---|---|---|
-| Static limits set by hand (status quo) | 94.6% | €22,699 | 0.06% | 597 | €0 | 0 / 0 | 16.77 ms | €0.00 | 11.2 |
-| LLM decides every payment | 92.2% | €8,515 | 5.95% | 164 | €0 | 0 / 0 | 3,466.97 ms | €11.89 | 0 |
-| LLM-drafted rules, no checks | 98.1% | €2,963 | 0.85% | 267 | €0 | 0 / 0 | 16.77 ms | €0.40 | 0 |
-| Drafted rules + finance tests | 99.5% | €1,306 | 0.05% | 306 | €0 | 0 / 0 | 16.77 ms | €0.96 | 0.4 |
-| **Policy runtime: tests, repair, cross-check** | 99.6% | €1,306 | 0.00% | 311 | €0 | 0 / 0 | 16.77 ms | €0.96 | 33.8 |
-| Runtime, budget checked in the app | 99.5% | €1,322 | 0.00% | 305 | €3,730 | 0 / 0 | 16.77 ms | €0.96 | 33.8 |
-| Runtime, events sent without the outbox | 99.6% | €1,306 | 0.00% | 311 | €0 | 47 / 147 | 16.77 ms | €0.96 | 33.8 |
+| Static limits set by hand (status quo) | 94.6% | €18,444 | 0.07% | 671 | €0 | 0 / 0 | 17.08 ms | €0.00 | 12 |
+| LLM decides every payment | 92.5% | €6,701 | 5.53% | 109 | €0 | 0 / 0 | 3,458.13 ms | €11.98 | 0 |
+| LLM-drafted rules, no checks | 95.5% | €3,435 | 3.32% | 175 | €0 | 0 / 0 | 17.08 ms | €0.40 | 0 |
+| Drafted rules + finance tests | 99.9% | €0 | 0.07% | 217 | €0 | 0 / 0 | 17.08 ms | €0.80 | 0 |
+| **Policy runtime: tests, repair, cross-check** | 100.0% | €0 | 0.00% | 239 | €0 | 0 / 0 | 17.08 ms | €0.80 | 25.2 |
+| Runtime, budget checked in the app | 100.0% | €0 | 0.00% | 236 | €225 | 0 / 0 | 17.08 ms | €0.80 | 25.2 |
+| Runtime, events sent without the outbox | 100.0% | €0 | 0.00% | 239 | €0 | 65 / 145 | 17.08 ms | €0.80 | 25.2 |
 
-- **Hand-set limits leak €22,699 per company per month.** One cap per category cannot say "Sales only", "executives exempt",
-  "with an approved request", "weekdays only" or a UK allowance written in pounds. The runtime lets through €1,306, 6% of that.
+- **Hand-set limits leak €18,444 per company per month.** One cap per category cannot say "Sales only", "executives exempt",
+  "with an approved request", "weekdays only" or a UK allowance written in pounds. The runtime lets through €0, 0% of that.
 - **An LLM deciding every payment is the wrong shape for the problem.** It misses the 1.5-second authorisation window on
-  18% of payments (the processor then stands in and approves), and wrongly declines 5.9%. It decides as the policy
-  says 92.2% of the time, against 99.6% for compiled, checked rules. The model's value is in drafting, once per policy.
-- **Leaked spend eats budgets.** Static limits decline 597 payments for an empty budget; the runtime 311.
-- **Paired, payment by payment** (95% bootstrap intervals): runtime vs static limits +4.9 pts [+4.6 pts, +5.3 pts]; vs an LLM deciding each payment
-  +7.3 pts [+6.9 pts, +7.8 pts]; vs the same drafts activated unchecked +1.5 pts [+1.3 pts, +1.6 pts].
+  18% of payments (the processor then stands in and approves), and wrongly declines 5.5%. It decides as the policy
+  says 92.5% of the time, against 100.0% for compiled, checked rules. The model's value is in drafting, once per policy.
+- **Leaked spend eats budgets.** Static limits decline 671 payments for an empty budget; the runtime 239.
+- **Paired, payment by payment** (95% bootstrap intervals): runtime vs static limits +5.4 pts [+5.1 pts, +5.8 pts]; vs an LLM deciding each payment
+  +7.5 pts [+7.1 pts, +8.0 pts]; vs the same drafts activated unchecked +4.5 pts [+4.2 pts, +4.8 pts].
 
 ### What each gate caught
 
 ![Gates](docs/charts/gates.svg)
 
-Across 5 policies the model drafted 10 mistakes. The finance team's 139 examples and the model's repair
-left 3. The cross-check left 1 (1 scope dropped), at 165 payments labelled by a person in total,
-about 33 per policy, out of 4,925 probes. A mistake both drafts make the same way is invisible to the cross-check;
-that is what is left. Activated unchecked, the drafts let through €2,963 per company-month and wrongly declined
-0.85% of payments.
+Across 5 policies the model drafted 16 mistakes. The finance team's 140 examples and the model's repair
+left 7. The cross-check left 1 (1 amount misread), at 120 payments labelled by a person in total,
+about 24 per policy, out of 5,005 probes. A mistake both drafts make the same way is invisible to the cross-check;
+that is what is left. Activated unchecked, the drafts let through €3,435 per company-month and wrongly declined
+3.32% of payments.
 
 ### Plumbing: same rules, different failure modes
 
-- **Budget reservation.** Checking the balance in the application and then writing it approved €3,730 beyond budgets during
+- **Budget reservation.** Checking the balance in the application and then writing it approved €225 beyond budgets during
   team bursts (a team dinner paid by six cards in one second). The conditional `UPDATE` approved nothing beyond a budget. The
   integration test shows the same race on real PostgreSQL: two transactions both read €0 reserved, both approve €60 against €100,
   and the books show €60.
-- **Events.** Publishing straight after the commit lost 47 decision events and delivered 147 twice under injected
+- **Events.** Publishing straight after the commit lost 65 decision events and delivered 145 twice under injected
   crashes. With the outbox, a crash leaves the row for the next relay run and a re-send carries the same event id, so consumers
   apply it once.
-- **Latency, measured** (`results/bench.json`): the decision in memory p99 0.014 ms; with PostgreSQL (PGlite, in process)
-  p50 1.703 ms, p99 6.264 ms.
-- **Blast radius.** Activating the runtime policy changes 858 of last month's decisions, €130,228 of spend:
+- **Latency, measured** (`results/bench.json`): the decision in memory p99 0.009 ms; with PostgreSQL (PGlite, in process)
+  p50 1.134 ms, p99 4.82 ms.
+- **Blast radius.** Activating the runtime policy changes 793 of last month's decisions, €96,926 of spend:
   the number an approver sees per clause before switching it on.
 
 ![Accuracy](docs/charts/accuracy.svg)
 
 ## Claims
 
-Locked by hash in `results/LOCK.json` before the held-out run. Held-out: **not run yet**. A failed claim stays failed; see
+Locked by hash in `results/LOCK.json` before the held-out run. Held-out: **10/11**. A failed claim stays failed; see
 [HELDOUT_LOG.md](HELDOUT_LOG.md).
 
 | Claim | Statement | Dev | Held-out |
 |---|---|---|---|
-| `static_limits_leak` | Hand-set limits let at least €10,000 of out-of-policy spend through per company per month. | held | – |
-| `runtime_closes_the_leak` | The policy runtime lets through at most 15% of the out-of-policy spend that static limits let through. | held | – |
-| `llm_per_payment_is_too_slow_and_wrong` | An LLM deciding each payment misses the 1.5 s window on at least 10% of payments and wrongly declines at least 2%. | held | – |
-| `finance_tests_catch_most_drafting_mistakes` | The finance team's examples plus repair leave at most half of the drafting mistakes in place. | held | – |
-| `cross_check_catches_what_tests_miss` | A second independent draft leaves fewer mistakes than tests alone, at no more than 60 labelled payments per policy. | held | – |
-| `runtime_rarely_declines_wrongly` | The runtime wrongly declines at most 0.2% of payments. | held | – |
-| `runtime_beats_static_payment_by_payment` | Payment by payment, the runtime decides correctly at least 3 points more often than static limits (lower 95% bound). | held | – |
-| `checks_beat_unchecked_drafts` | Payment by payment, the gated runtime beats the unchecked drafted rules (lower 95% bound above 0.5 points). | held | – |
-| `atomic_reservation_never_overspends` | The conditional UPDATE approves nothing beyond a budget; checking in the application approves at least €1,000 beyond. | held | – |
-| `outbox_loses_and_doubles_nothing` | With the outbox no decision event is lost or applied twice; without it at least 10 are lost and 50 applied twice. | held | – |
-| `leaks_eat_budgets` | Because leaked spend uses up budgets, the runtime declines at most 70% as many payments for budget as static limits do. | held | – |
+| `static_limits_leak` | Hand-set limits let at least €10,000 of out-of-policy spend through per company per month. | held | held |
+| `runtime_closes_the_leak` | The policy runtime lets through at most 15% of the out-of-policy spend that static limits let through. | held | held |
+| `llm_per_payment_is_too_slow_and_wrong` | An LLM deciding each payment misses the 1.5 s window on at least 10% of payments and wrongly declines at least 2%. | held | held |
+| `finance_tests_catch_most_drafting_mistakes` | The finance team's examples plus repair leave at most half of the drafting mistakes in place. | held | held |
+| `cross_check_catches_what_tests_miss` | A second independent draft leaves fewer mistakes than tests alone, at no more than 60 labelled payments per policy. | held | held |
+| `runtime_rarely_declines_wrongly` | The runtime wrongly declines at most 0.2% of payments. | held | held |
+| `runtime_beats_static_payment_by_payment` | Payment by payment, the runtime decides correctly at least 3 points more often than static limits (lower 95% bound). | held | held |
+| `checks_beat_unchecked_drafts` | Payment by payment, the gated runtime beats the unchecked drafted rules (lower 95% bound above 0.5 points). | held | held |
+| `atomic_reservation_never_overspends` | The conditional UPDATE approves nothing beyond a budget; checking in the application approves at least €1,000 beyond. | held | **failed** |
+| `outbox_loses_and_doubles_nothing` | With the outbox no decision event is lost or applied twice; without it at least 10 are lost and 50 applied twice. | held | held |
+| `leaks_eat_budgets` | Because leaked spend uses up budgets, the runtime declines at most 70% as many payments for budget as static limits do. | held | held |
 
 ## The console and the employee app
 
